@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - run: go build -o where-rsa-hides .
+      - name: smoke test against a public host
+        run: |
+          ./where-rsa-hides tls --json github.com:443 > out.json
+          grep -q '"check": "tls-cert"' out.json
+  oidc-sample:
+    # Scan a real JWT: this job's own GitHub Actions OIDC token. Only the
+    # header is decoded; the token goes through stdin, never argv.
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go build -o where-rsa-hides .
+      - name: scan the job's OIDC token and GitHub's JWKS
+        run: |
+          curl -sS -H @- "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=where-rsa-hides" <<<"Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])' \
+            | ./where-rsa-hides jwt -
+          ./where-rsa-hides jwks https://token.actions.githubusercontent.com/.well-known/jwks

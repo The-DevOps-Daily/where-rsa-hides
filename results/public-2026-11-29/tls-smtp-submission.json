@@ -1,0 +1,261 @@
+{
+  "tool": "where-rsa-hides",
+  "version": "0.1.0",
+  "results": [
+    {
+      "check": "tls-version",
+      "target": "smtp.gmail.com:587",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "smtp.gmail.com:587",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.gmail.com:587",
+      "item": "leaf smtp.gmail.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA256"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.gmail.com:587",
+      "item": "intermediate WE2",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.gmail.com:587",
+      "item": "intermediate GTS Root R4",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "smtp.office365.com:587",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "smtp.office365.com:587",
+      "item": "key exchange",
+      "algorithm": "CurveP384",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.office365.com:587",
+      "item": "leaf outlook.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.office365.com:587",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "email-smtp.us-east-1.amazonaws.com:587",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "email-smtp.us-east-1.amazonaws.com:587",
+      "item": "key exchange",
+      "algorithm": "X25519",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "tls-cert",
+      "target": "email-smtp.us-east-1.amazonaws.com:587",
+      "item": "leaf email-smtp.us-east-1.amazonaws.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "email-smtp.us-east-1.amazonaws.com:587",
+      "item": "intermediate Amazon RSA 2048 M01",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "email-smtp.us-east-1.amazonaws.com:587",
+      "item": "intermediate Amazon Root CA 1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "smtp.sendgrid.net:587",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "smtp.sendgrid.net:587",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.sendgrid.net:587",
+      "item": "leaf *.smtp.sendgrid.net",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.sendgrid.net:587",
+      "item": "intermediate Go Daddy Secure Certificate Authority - G2",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.sendgrid.net:587",
+      "item": "intermediate Go Daddy Root Certificate Authority - G2",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.sendgrid.net:587",
+      "item": "intermediate ",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA1-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "smtp.mailgun.org:587",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "smtp.mailgun.org:587",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.mailgun.org:587",
+      "item": "leaf *.mailgun.org",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.mailgun.org:587",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.mailgun.org:587",
+      "item": "intermediate DigiCert Global Root G2",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "smtp.postmarkapp.com:587",
+      "item": "protocol",
+      "algorithm": "TLS1.2",
+      "severity": "medium",
+      "note": "no TLS 1.3, so no hybrid post-quantum key exchange"
+    },
+    {
+      "check": "tls-kex",
+      "target": "smtp.postmarkapp.com:587",
+      "item": "key exchange",
+      "algorithm": "CurveP256",
+      "severity": "medium",
+      "note": "classical key exchange only"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.postmarkapp.com:587",
+      "item": "leaf *.postmarkapp.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "smtp.postmarkapp.com:587",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    }
+  ],
+  "summary": {
+    "info": 12,
+    "low": 5,
+    "medium": 4,
+    "ok": 8
+  }
+}

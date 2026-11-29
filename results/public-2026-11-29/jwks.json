@@ -1,0 +1,243 @@
+{
+  "tool": "where-rsa-hides",
+  "version": "0.1.0",
+  "results": [
+    {
+      "check": "jwks",
+      "target": "https://accounts.google.com/.well-known/openid-configuration",
+      "item": "kid 943a3a5d7d919625a454e489b75c29adab57acba use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://accounts.google.com/.well-known/openid-configuration",
+      "item": "kid 9e7b714e8bfb4ef03bac2570eb322bfb7d686ee9 use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+      "item": "kid ryBx-65jNoxH4FQH_6zarNjaNf4 use=sig",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+      "item": "kid Xqtg30yHerhLh5UO88-4NMblzWA use=sig",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+      "item": "kid xH9DJH3N086Ags8JL6IQzeQh1p8 use=sig",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+      "item": "kid e1ApdTPqxaLoJi3AWK4InqBnqV4 use=sig",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+      "item": "kid OnajO4j25jF_mMcNhZW42zC7TdA use=sig",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+      "item": "kid wCGk6u8EOXJ9aZ8XRr3i-Np4Xok use=sig",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+      "item": "kid UloAReFhxlC3GvdvIns6r6l44mU use=sig",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+      "item": "kid R5qOXefkAgOfTi4DSCdfDz_EU0U use=sig",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://appleid.apple.com/auth/keys",
+      "item": "kid GNCf4J83Oh use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://appleid.apple.com/auth/keys",
+      "item": "kid nP41CGTvOz use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://appleid.apple.com/auth/keys",
+      "item": "kid 8nTlO3M2Bk use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://token.actions.githubusercontent.com/.well-known/jwks",
+      "item": "kid cc413527-173f-5a05-976e-9c52b1d7b431 use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://token.actions.githubusercontent.com/.well-known/jwks",
+      "item": "kid 38826b17-6a30-5f9b-b169-8beb8202f723 use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://token.actions.githubusercontent.com/.well-known/jwks",
+      "item": "kid 38E9B30B3A023A1B72309921A69A42FCC496C42C use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://token.actions.githubusercontent.com/.well-known/jwks",
+      "item": "kid 4F3E9AD8C9A6F5EB3173006F4FA630E28F43DCE9 use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://gitlab.com/oauth/discovery/keys",
+      "item": "kid kewiQq9jiC84CvSsJYOB-N6A8WFLSV20Mb-y7IlWDSQ use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 4096,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://gitlab.com/oauth/discovery/keys",
+      "item": "kid 4i3sFE7sxqNPOT7FdvcGA1ZVGGI_r-tsDXnEuYT4ZqE use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://gitlab.com/oauth/discovery/keys",
+      "item": "kid i3ZOa_TGMII4F39SBmXwxMok3WTPSU7kgacm4RIceio use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://slack.com/openid/connect/keys",
+      "item": "kid mB2MAyKSn555isd0EbdhKx6nkyAi9xLq8rvCEb_nOyY",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.salesforce.com/id/keys",
+      "item": "kid 262 use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 4096,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.salesforce.com/id/keys",
+      "item": "kid 264 use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 4096,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://login.salesforce.com/id/keys",
+      "item": "kid 266 use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 4096,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://www.facebook.com/.well-known/oauth/openid/jwks/",
+      "item": "kid a6ea9a793202ca71cf3be2e78b76956fa6577ef7 use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "jwks",
+      "target": "https://www.facebook.com/.well-known/oauth/openid/jwks/",
+      "item": "kid 4fb6bc95fd4e6c7bb362a70ac9c6b3e97204da10 use=sig",
+      "algorithm": "RSA/RS256",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA signing key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    }
+  ],
+  "summary": {
+    "low": 26
+  }
+}

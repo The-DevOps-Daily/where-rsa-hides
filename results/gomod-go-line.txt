@@ -1,0 +1,7 @@
+go version go1.27.4 linux/amd64
+== go.mod says go 1.23
+CHECK        TARGET           ITEM            ALGORITHM    BITS  SEVERITY  NOTE
+tls-kex      127.0.0.1:18023  key exchange    X25519             MEDIUM    no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later
+== go.mod says go 1.24
+CHECK        TARGET           ITEM            ALGORITHM       BITS  SEVERITY  NOTE
+tls-kex      127.0.0.1:18024  key exchange    X25519MLKEM768        OK        hybrid post-quantum key exchange negotiated

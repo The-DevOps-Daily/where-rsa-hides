@@ -1,0 +1,21 @@
+OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+google.com: Negotiated TLS1.3 group: X25519MLKEM768
+youtube.com: Negotiated TLS1.3 group: X25519MLKEM768
+facebook.com: Negotiated TLS1.3 group: X25519MLKEM768
+instagram.com: Negotiated TLS1.3 group: X25519MLKEM768
+wikipedia.org: SSL alert number 40
+amazon.com: SSL alert number 40
+microsoft.com: Negotiated TLS1.3 group: X25519MLKEM768
+apple.com: Negotiated TLS1.3 group: X25519MLKEM768
+github.com: SSL alert number 40
+cloudflare.com: Negotiated TLS1.3 group: X25519MLKEM768
+netflix.com: SSL alert number 40
+linkedin.com: Negotiated TLS1.3 group: X25519MLKEM768
+x.com: Negotiated TLS1.3 group: X25519MLKEM768
+reddit.com: Negotiated TLS1.3 group: X25519MLKEM768
+stripe.com: SSL alert number 40
+openai.com: Negotiated TLS1.3 group: X25519MLKEM768
+yahoo.com: SSL alert number 40
+bing.com: Negotiated TLS1.3 group: <NULL>
+paypal.com: Negotiated TLS1.3 group: X25519MLKEM768
+salesforce.com: Negotiated TLS1.3 group: X25519MLKEM768

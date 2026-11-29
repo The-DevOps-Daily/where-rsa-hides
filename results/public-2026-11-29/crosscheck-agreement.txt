@@ -1,0 +1,21 @@
+google.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+youtube.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+facebook.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+instagram.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+wikipedia.org AGREE X25519 | SSL alert number 40
+amazon.com AGREE X25519 | SSL alert number 40
+microsoft.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+apple.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+github.com AGREE X25519 | SSL alert number 40
+cloudflare.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+netflix.com AGREE X25519 | SSL alert number 40
+linkedin.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+x.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+reddit.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+stripe.com AGREE X25519 | SSL alert number 40
+openai.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+yahoo.com AGREE X25519 | SSL alert number 40
+bing.com AGREE CurveP521 | Negotiated TLS1.3 group: <NULL>
+paypal.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+salesforce.com AGREE X25519MLKEM768 | Negotiated TLS1.3 group: X25519MLKEM768
+20/20 agree

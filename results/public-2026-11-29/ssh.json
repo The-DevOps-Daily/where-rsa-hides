@@ -1,0 +1,200 @@
+{
+  "tool": "where-rsa-hides",
+  "version": "0.1.0",
+  "results": [
+    {
+      "check": "ssh-version",
+      "target": "github.com",
+      "item": "banner",
+      "algorithm": "9f8779a8",
+      "severity": "info",
+      "note": ""
+    },
+    {
+      "check": "ssh-kex",
+      "target": "github.com",
+      "item": "key exchange",
+      "algorithm": "mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange offered"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "github.com",
+      "item": "signature",
+      "algorithm": "ssh-rsa",
+      "severity": "medium",
+      "note": "server still signs with RSA/SHA-1 when asked"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "github.com",
+      "item": "host key SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU",
+      "algorithm": "ssh-ed25519",
+      "bits": 256,
+      "severity": "info",
+      "note": "Ed25519: smaller and faster than RSA, but not post-quantum either"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "github.com",
+      "item": "host key SHA256:p2QAMXNIC1TJYWeIOttrVc98/R1BUFWu3/LiyKgUfQM",
+      "algorithm": "ecdsa-sha2-nistp256",
+      "bits": 256,
+      "severity": "info",
+      "note": "elliptic curve: not post-quantum either"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "github.com",
+      "item": "host key SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s",
+      "algorithm": "ssh-rsa",
+      "bits": 3072,
+      "severity": "low",
+      "note": "RSA host key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "ssh-version",
+      "target": "gitlab.com",
+      "item": "banner",
+      "algorithm": "GitLab-SSHD",
+      "severity": "info",
+      "note": ""
+    },
+    {
+      "check": "ssh-kex",
+      "target": "gitlab.com",
+      "item": "key exchange",
+      "algorithm": "mlkem768x25519-sha256",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange offered"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "gitlab.com",
+      "item": "signature",
+      "algorithm": "ssh-rsa",
+      "severity": "medium",
+      "note": "server still signs with RSA/SHA-1 when asked"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "gitlab.com",
+      "item": "host key",
+      "algorithm": "ssh-dss",
+      "bits": 1024,
+      "severity": "high",
+      "note": "DSA host key: removed from OpenSSH 10.0"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "gitlab.com",
+      "item": "host key SHA256:eUXGGm1YGsMAS7vkcx6JOJdOGHPem5gQp4taiCfCLB8",
+      "algorithm": "ssh-ed25519",
+      "bits": 256,
+      "severity": "info",
+      "note": "Ed25519: smaller and faster than RSA, but not post-quantum either"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "gitlab.com",
+      "item": "host key SHA256:HbW3g8zUjNSksFbqTiUWPWg2Bq1x8xdGUrliXFzSnUw",
+      "algorithm": "ecdsa-sha2-nistp256",
+      "bits": 256,
+      "severity": "info",
+      "note": "elliptic curve: not post-quantum either"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "gitlab.com",
+      "item": "host key SHA256:ROQFvPThGrW4RuWLoL9tq9I9zJ42fK4XywyRtbOz/EQ",
+      "algorithm": "ssh-rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA host key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "ssh-version",
+      "target": "bitbucket.org",
+      "item": "banner",
+      "algorithm": "conker_e3ca1652a3-17461 b85eac75167e",
+      "severity": "info",
+      "note": ""
+    },
+    {
+      "check": "ssh-kex",
+      "target": "bitbucket.org",
+      "item": "key exchange",
+      "algorithm": "mlkem768x25519-sha256",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange offered"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "bitbucket.org",
+      "item": "signature",
+      "algorithm": "ssh-rsa",
+      "severity": "medium",
+      "note": "server still signs with RSA/SHA-1 when asked"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "bitbucket.org",
+      "item": "host key SHA256:ybgmFkzwOSotHTHLJgHO0QN8L0xErw6vd0VhFA9m3SM",
+      "algorithm": "ssh-ed25519",
+      "bits": 256,
+      "severity": "info",
+      "note": "Ed25519: smaller and faster than RSA, but not post-quantum either"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "bitbucket.org",
+      "item": "host key SHA256:FC73VB6C4OQLSCrjEayhMp9UMxS97caD/Yyi2bhW/J0",
+      "algorithm": "ecdsa-sha2-nistp256",
+      "bits": 256,
+      "severity": "info",
+      "note": "elliptic curve: not post-quantum either"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "bitbucket.org",
+      "item": "host key SHA256:46OSHA1Rmj8E8ERTC6xkNcmGOw9oFxYr0WF6zWW8l1E",
+      "algorithm": "ssh-rsa",
+      "bits": 3072,
+      "severity": "low",
+      "note": "RSA host key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    },
+    {
+      "check": "ssh-version",
+      "target": "ssh.dev.azure.com",
+      "item": "banner",
+      "algorithm": "SSHBlackbox.10",
+      "severity": "info",
+      "note": ""
+    },
+    {
+      "check": "ssh-kex",
+      "target": "ssh.dev.azure.com",
+      "item": "key exchange",
+      "algorithm": "none post-quantum",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded sessions are exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "ssh-hostkey",
+      "target": "ssh.dev.azure.com",
+      "item": "host key SHA256:ohD8VZEXGWo6Ez8GSEJQ9WpafgLFsOfLOtGGQCQo6Og",
+      "algorithm": "ssh-rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA host key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list"
+    }
+  ],
+  "summary": {
+    "high": 1,
+    "info": 10,
+    "low": 4,
+    "medium": 4,
+    "ok": 3
+  }
+}

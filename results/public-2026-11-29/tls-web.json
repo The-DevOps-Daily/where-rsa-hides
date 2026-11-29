@@ -1,0 +1,827 @@
+{
+  "tool": "where-rsa-hides",
+  "version": "0.1.0",
+  "results": [
+    {
+      "check": "tls-version",
+      "target": "google.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "google.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "google.com",
+      "item": "leaf *.google.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA256"
+    },
+    {
+      "check": "tls-cert",
+      "target": "google.com",
+      "item": "intermediate WE2",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "google.com",
+      "item": "intermediate GTS Root R4",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "youtube.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "youtube.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "youtube.com",
+      "item": "leaf *.google.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA256"
+    },
+    {
+      "check": "tls-cert",
+      "target": "youtube.com",
+      "item": "intermediate WE2",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "youtube.com",
+      "item": "intermediate GTS Root R4",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "facebook.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "facebook.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "facebook.com",
+      "item": "leaf *.facebook.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "facebook.com",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "instagram.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "instagram.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "instagram.com",
+      "item": "leaf *.instagram.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "instagram.com",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "wikipedia.org",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "wikipedia.org",
+      "item": "key exchange",
+      "algorithm": "X25519",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "tls-cert",
+      "target": "wikipedia.org",
+      "item": "leaf *.wikipedia.org",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "wikipedia.org",
+      "item": "intermediate YE2",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "wikipedia.org",
+      "item": "intermediate Root YE",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "wikipedia.org",
+      "item": "intermediate ISRG Root X2",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "amazon.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "amazon.com",
+      "item": "key exchange",
+      "algorithm": "X25519",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "tls-cert",
+      "target": "amazon.com",
+      "item": "leaf *.peg.a2z.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "amazon.com",
+      "item": "intermediate GeoTrust TLS RSA CA G1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "amazon.com",
+      "item": "intermediate DigiCert Global Root G2",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "microsoft.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "microsoft.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "microsoft.com",
+      "item": "leaf microsoft.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA384-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "microsoft.com",
+      "item": "intermediate Microsoft TLS G2 RSA CA OCSP 04",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA384-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "microsoft.com",
+      "item": "intermediate Microsoft TLS RSA Root G2",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA384-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "microsoft.com",
+      "item": "intermediate DigiCert Global Root G2",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "apple.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "apple.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "apple.com",
+      "item": "leaf apple.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA256"
+    },
+    {
+      "check": "tls-cert",
+      "target": "apple.com",
+      "item": "intermediate Apple Public EV Server ECC CA 1 - G1",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "apple.com",
+      "item": "intermediate DigiCert Global Root G3",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-version",
+      "target": "github.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "github.com",
+      "item": "key exchange",
+      "algorithm": "X25519",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "tls-cert",
+      "target": "github.com",
+      "item": "leaf github.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA256"
+    },
+    {
+      "check": "tls-cert",
+      "target": "github.com",
+      "item": "intermediate Sectigo Public Server Authentication CA DV E36",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "github.com",
+      "item": "intermediate Sectigo Public Server Authentication Root E46",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-version",
+      "target": "cloudflare.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "cloudflare.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "cloudflare.com",
+      "item": "leaf cloudflare.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA256"
+    },
+    {
+      "check": "tls-cert",
+      "target": "cloudflare.com",
+      "item": "intermediate WE1",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "cloudflare.com",
+      "item": "intermediate GTS Root R4",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "netflix.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "netflix.com",
+      "item": "key exchange",
+      "algorithm": "X25519",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "tls-cert",
+      "target": "netflix.com",
+      "item": "leaf www.netflix.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "netflix.com",
+      "item": "intermediate DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-version",
+      "target": "linkedin.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "linkedin.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "linkedin.com",
+      "item": "leaf linkedin.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "linkedin.com",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "linkedin.com",
+      "item": "intermediate DigiCert Global Root G2",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "x.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "x.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "x.com",
+      "item": "leaf *.x.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "x.com",
+      "item": "intermediate YR2",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "x.com",
+      "item": "intermediate Root YR",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "reddit.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "reddit.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "reddit.com",
+      "item": "leaf *.reddit.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "reddit.com",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "stripe.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "stripe.com",
+      "item": "key exchange",
+      "algorithm": "X25519",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "tls-cert",
+      "target": "stripe.com",
+      "item": "leaf stripe.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "stripe.com",
+      "item": "intermediate DigiCert G5 TLS ECC SHA384 2021 CA1",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "stripe.com",
+      "item": "intermediate DigiCert TLS ECC P384 Root G5",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-version",
+      "target": "openai.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "openai.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "openai.com",
+      "item": "leaf openai.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA256"
+    },
+    {
+      "check": "tls-cert",
+      "target": "openai.com",
+      "item": "intermediate WE1",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "openai.com",
+      "item": "intermediate GTS Root R4",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "yahoo.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "yahoo.com",
+      "item": "key exchange",
+      "algorithm": "X25519",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "tls-cert",
+      "target": "yahoo.com",
+      "item": "leaf yahoo.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "yahoo.com",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "bing.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "bing.com",
+      "item": "key exchange",
+      "algorithm": "CurveP521",
+      "severity": "medium",
+      "note": "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+    },
+    {
+      "check": "tls-cert",
+      "target": "bing.com",
+      "item": "leaf www.bing.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA384-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "bing.com",
+      "item": "intermediate Microsoft TLS G2 RSA CA OCSP 02",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA384-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "bing.com",
+      "item": "intermediate Microsoft TLS RSA Root G2",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA384-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "paypal.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "paypal.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "paypal.com",
+      "item": "leaf paypal.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "paypal.com",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "salesforce.com",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "salesforce.com",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "salesforce.com",
+      "item": "leaf salesforce.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "salesforce.com",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    }
+  ],
+  "summary": {
+    "info": 48,
+    "low": 7,
+    "medium": 7,
+    "ok": 33
+  }
+}
