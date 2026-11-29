@@ -27,7 +27,10 @@ type jwksDoc struct {
 
 func fetchJSON(url string, timeout time.Duration, v any) error {
 	c := &http.Client{Timeout: timeout}
-	req, _ := http.NewRequest("GET", url, nil)
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		return err
+	}
 	req.Header.Set("User-Agent", "where-rsa-hides/"+version)
 	req.Header.Set("Accept", "application/json")
 	resp, err := c.Do(req)
@@ -65,7 +68,10 @@ func classifyJWK(target string, k jwk) Result {
 		r.Severity = rsaSeverity(r.Bits)
 		r.Note = rsaNote(r.Bits, "signing key")
 		if k.Use == "enc" || strings.HasPrefix(k.Alg, "RSA-OAEP") || k.Alg == "RSA1_5" {
-			r.Severity, r.Note = "medium", "RSA key transport for JWE: encrypted tokens can be recorded now and opened later"
+			if r.Severity != "high" {
+				r.Severity = "medium"
+			}
+			r.Note += "; RSA key transport for JWE: encrypted tokens can be recorded now and opened later"
 		}
 	case "EC", "OKP":
 		r.Severity, r.Note = "info", "elliptic curve: not post-quantum either"
@@ -73,7 +79,11 @@ func classifyJWK(target string, k jwk) Result {
 			r.Severity, r.Note = "medium", "ECDH key agreement for JWE: classical, harvest-now-decrypt-later applies"
 		}
 	case "AKP":
-		r.Severity, r.Note = "ok", "post-quantum key (ML-DSA)"
+		if mldsaAlgs[k.Alg] {
+			r.Severity, r.Note = "ok", "ML-DSA (FIPS 204, RFC 9964): post-quantum signature key"
+		} else {
+			r.Severity, r.Note = "info", "AKP key with an unrecognised alg"
+		}
 	case "OCT":
 		r.Severity, r.Note = "info", "symmetric key published in a JWKS: check that this is intended"
 	default:
@@ -85,13 +95,13 @@ func classifyJWK(target string, k jwk) Result {
 func scanJWKS(url string, timeout time.Duration) []Result {
 	var doc jwksDoc
 	if err := fetchJSON(url, timeout, &doc); err != nil {
-		return []Result{{Check: "jwks", Target: url, Item: "fetch", Severity: "error", Note: err.Error()}}
+		return []Result{{Check: "jwks", Target: url, Item: "fetch", Severity: "error", Note: errText(err)}}
 	}
 	if len(doc.Keys) == 0 && doc.JWKSURI != "" {
 		uri := doc.JWKSURI
 		doc = jwksDoc{}
 		if err := fetchJSON(uri, timeout, &doc); err != nil {
-			return []Result{{Check: "jwks", Target: url, Item: "fetch jwks_uri", Severity: "error", Note: err.Error()}}
+			return []Result{{Check: "jwks", Target: url, Item: "fetch jwks_uri", Severity: "error", Note: errText(err)}}
 		}
 	}
 	if len(doc.Keys) == 0 {

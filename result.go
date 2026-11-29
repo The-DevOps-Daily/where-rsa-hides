@@ -2,8 +2,10 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
+	"net"
 	"sort"
 	"strings"
 	"text/tabwriter"
@@ -117,6 +119,16 @@ func exitCode(results []Result, failOn string) int {
 		return 3
 	}
 	return 0
+}
+
+// errText drops the local and remote addresses that net errors carry, so a
+// shared report does not leak the scanning machine's IP.
+func errText(err error) string {
+	var op *net.OpError
+	if errors.As(err, &op) && op.Err != nil {
+		return op.Op + ": " + op.Err.Error()
+	}
+	return err.Error()
 }
 
 func rsaSeverity(bits int) string {

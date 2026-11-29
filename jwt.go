@@ -10,6 +10,8 @@ import (
 	"strings"
 )
 
+var mldsaAlgs = map[string]bool{"ML-DSA-44": true, "ML-DSA-65": true, "ML-DSA-87": true}
+
 type joseHeader struct {
 	Alg string `json:"alg"`
 	Enc string `json:"enc"`
@@ -43,12 +45,16 @@ func classifyJWT(target string, n int, tok string) Result {
 		r.Item += " (JWE)"
 		r.Algorithm = h.Alg + "/" + h.Enc
 		switch {
+		case h.Alg == "" || h.Enc == "":
+			r.Severity, r.Note = "error", "JWE header without alg or enc"
 		case strings.HasPrefix(h.Alg, "RSA"):
 			r.Severity, r.Note = "medium", "RSA key transport: tokens recorded now can be opened later"
 		case strings.HasPrefix(h.Alg, "ECDH"):
 			r.Severity, r.Note = "medium", "ECDH key agreement: classical, harvest-now-decrypt-later applies"
+		case h.Alg == "dir" || strings.HasPrefix(h.Alg, "A") && strings.Contains(h.Alg, "KW") || strings.HasPrefix(h.Alg, "PBES2"):
+			r.Severity, r.Note = "info", "symmetric key management: not affected by Shor"
 		default:
-			r.Severity, r.Note = "info", "symmetric key management"
+			r.Severity, r.Note = "info", "unrecognised JWE alg"
 		}
 		return r
 	}
@@ -62,7 +68,7 @@ func classifyJWT(target string, n int, tok string) Result {
 		r.Severity, r.Note = "low", "RSA signature: fine today, on NIST IR 8547's 2030/2035 list"
 	case strings.HasPrefix(a, "ES") || a == "EDDSA" || a == "ED25519" || a == "ED448":
 		r.Severity, r.Note = "info", "elliptic curve signature: not post-quantum either"
-	case strings.HasPrefix(a, "ML-DSA"):
+	case mldsaAlgs[h.Alg]:
 		r.Severity, r.Note = "ok", "ML-DSA (FIPS 204): post-quantum signature"
 	default:
 		r.Severity, r.Note = "info", "unrecognised alg"
@@ -97,6 +103,9 @@ func scanJWTInputs(paths []string) []Result {
 			}
 			n++
 			out = append(out, classifyJWT(name, n, tok))
+		}
+		if err := sc.Err(); err != nil {
+			out = append(out, Result{Check: "jwt", Target: name, Item: "read", Severity: "error", Note: err.Error()})
 		}
 		if n == 0 {
 			out = append(out, Result{Check: "jwt", Target: name, Item: "read", Severity: "error", Note: "no tokens found"})

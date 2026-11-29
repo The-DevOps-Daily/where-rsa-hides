@@ -12,6 +12,7 @@ import (
 	"encoding/base64"
 	"encoding/binary"
 	"encoding/pem"
+	"errors"
 	"math/big"
 	"net"
 	"os"
@@ -315,5 +316,37 @@ func TestTableEscapesTerminalControls(t *testing.T) {
 	}
 	if strings.Contains(out, strings.Repeat("A", 300)) {
 		t.Fatal("field not capped")
+	}
+}
+
+func TestErrorsAreNotClean(t *testing.T) {
+	// A JWE header without enc, an unknown JWE alg, a malformed DKIM key and a
+	// missing key path must surface as rows, never vanish.
+	jwe := base64.RawURLEncoding.EncodeToString([]byte(`{"alg":"RSA-OAEP"}`)) + ".a.b.c.d"
+	if r := classifyJWT("t", 1, jwe); r.Severity != "error" {
+		t.Fatalf("JWE without enc: %+v", r)
+	}
+	jwe = base64.RawURLEncoding.EncodeToString([]byte(`{"alg":"XYZ","enc":"A256GCM"}`)) + ".a.b.c.d"
+	if r := classifyJWT("t", 1, jwe); !strings.Contains(r.Note, "unrecognised") {
+		t.Fatalf("unknown JWE alg: %+v", r)
+	}
+	if _, err := parseDKIM("v=DKIM1; k=rsa; p=bm90IGEga2V5"); err == nil || errors.Is(err, errNotDKIM) {
+		t.Fatalf("malformed DKIM key not reported: %v", err)
+	}
+	rs := scanKeys([]string{filepath.Join(t.TempDir(), "missing")})
+	if len(rs) != 1 || rs[0].Severity != "error" || exitCode(rs, "medium") != 3 {
+		t.Fatalf("missing path: %+v", rs)
+	}
+	f := filepath.Join(t.TempDir(), "tokens")
+	os.WriteFile(f, []byte(jwtWith(`{"alg":"HS256"}`)+" "+strings.Repeat("x", 2<<20)), 0600)
+	rs = scanJWTInputs([]string{f})
+	if exitCode(rs, "medium") != 3 {
+		t.Fatalf("oversized input passed silently: %+v", rs)
+	}
+	if r := classifyJWK("u", jwk{Kty: "AKP", Alg: "ML-DSA-65"}); r.Severity != "ok" {
+		t.Fatalf("%+v", r)
+	}
+	if r := classifyJWK("u", jwk{Kty: "AKP", Alg: "nope"}); r.Severity == "ok" {
+		t.Fatalf("%+v", r)
 	}
 }

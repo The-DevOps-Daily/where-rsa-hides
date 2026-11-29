@@ -1,0 +1,132 @@
+{
+  "tool": "where-rsa-hides",
+  "version": "0.1.1",
+  "results": [
+    {
+      "check": "tls-version",
+      "target": "gmail-smtp-in.l.google.com:25",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "gmail-smtp-in.l.google.com:25",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "gmail-smtp-in.l.google.com:25",
+      "item": "leaf mx.google.com",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA256"
+    },
+    {
+      "check": "tls-cert",
+      "target": "gmail-smtp-in.l.google.com:25",
+      "item": "intermediate WE2",
+      "algorithm": "ECDSA P-256",
+      "bits": 256,
+      "severity": "info",
+      "note": "not post-quantum either; signed with ECDSA-SHA384"
+    },
+    {
+      "check": "tls-cert",
+      "target": "gmail-smtp-in.l.google.com:25",
+      "item": "intermediate GTS Root R4",
+      "algorithm": "ECDSA P-384",
+      "bits": 384,
+      "severity": "info",
+      "note": "not post-quantum either; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "outlook-com.olc.protection.outlook.com:25",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "outlook-com.olc.protection.outlook.com:25",
+      "item": "key exchange",
+      "algorithm": "CurveP384",
+      "severity": "error",
+      "note": "classical group negotiated; the PQ-only retry failed without a TLS alert, so support is undetermined: EOF"
+    },
+    {
+      "check": "tls-cert",
+      "target": "outlook-com.olc.protection.outlook.com:25",
+      "item": "leaf mail.protection.outlook.com",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA384-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "outlook-com.olc.protection.outlook.com:25",
+      "item": "intermediate Microsoft TLS G2 RSA CA OCSP 02",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA384-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "outlook-com.olc.protection.outlook.com:25",
+      "item": "intermediate Microsoft TLS RSA Root G2",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA384-RSA"
+    },
+    {
+      "check": "tls-version",
+      "target": "mta5.am0.yahoodns.net:25",
+      "item": "protocol",
+      "algorithm": "TLS1.3",
+      "severity": "ok",
+      "note": ""
+    },
+    {
+      "check": "tls-kex",
+      "target": "mta5.am0.yahoodns.net:25",
+      "item": "key exchange",
+      "algorithm": "X25519MLKEM768",
+      "severity": "ok",
+      "note": "hybrid post-quantum key exchange negotiated"
+    },
+    {
+      "check": "tls-cert",
+      "target": "mta5.am0.yahoodns.net:25",
+      "item": "leaf *.mail.am0.yahoodns.net",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA certificate key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; an ECDSA certificate is a config change; signed with SHA256-RSA"
+    },
+    {
+      "check": "tls-cert",
+      "target": "mta5.am0.yahoodns.net:25",
+      "item": "intermediate DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "severity": "info",
+      "note": "chosen by the CA; RSA CA key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list; signed with SHA256-RSA"
+    }
+  ],
+  "summary": {
+    "error": 1,
+    "info": 6,
+    "low": 2,
+    "ok": 5
+  }
+}

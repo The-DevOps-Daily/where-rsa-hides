@@ -1,0 +1,5 @@
+$ ssh -V
+OpenSSH_9.2p1 Debian-2+deb12u10, OpenSSL 3.0.22 25 Aug 2026
+$ ssh -vv -o HostKeyAlgorithms=ssh-dss -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o BatchMode=yes git@gitlab.com 2>&1 | grep -E "kex: host key algorithm|Server host key"
+debug1: kex: host key algorithm: ssh-dss
+debug1: Server host key: ssh-dss SHA256:p8vZBUOR0XQz6sYiaWSMLmh0t9i8srqYKool/Xfdfqw

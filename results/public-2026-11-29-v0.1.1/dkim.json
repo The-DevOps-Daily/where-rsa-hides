@@ -1,0 +1,614 @@
+{
+  "tool": "where-rsa-hides",
+  "version": "0.1.1",
+  "results": [
+    {
+      "check": "dkim",
+      "target": "google.com",
+      "item": "summary",
+      "algorithm": "0 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false; none found (random selectors such as SES Easy DKIM need --selectors)"
+    },
+    {
+      "check": "dkim",
+      "target": "gmail.com",
+      "item": "summary",
+      "algorithm": "0 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false; none found (random selectors such as SES Easy DKIM need --selectors)"
+    },
+    {
+      "check": "dkim",
+      "target": "microsoft.com",
+      "item": "selector selector2",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "microsoft.com",
+      "item": "summary",
+      "algorithm": "1 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector selector1",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector google",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector k1",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector k2",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector k3",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector s1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector s2",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector zendesk1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector zendesk2",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "selector cm",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "github.com",
+      "item": "summary",
+      "algorithm": "10 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "cloudflare.com",
+      "item": "selector k1",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "cloudflare.com",
+      "item": "selector s1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "cloudflare.com",
+      "item": "selector mandrill",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "cloudflare.com",
+      "item": "summary",
+      "algorithm": "3 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "apple.com",
+      "item": "selector selector1",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "apple.com",
+      "item": "selector selector2",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "apple.com",
+      "item": "summary",
+      "algorithm": "2 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "amazon.com",
+      "item": "selector zendesk1",
+      "algorithm": "rsa",
+      "severity": "info",
+      "note": "revoked (empty p=)"
+    },
+    {
+      "check": "dkim",
+      "target": "amazon.com",
+      "item": "selector zendesk2",
+      "algorithm": "rsa",
+      "severity": "info",
+      "note": "revoked (empty p=)"
+    },
+    {
+      "check": "dkim",
+      "target": "amazon.com",
+      "item": "summary",
+      "algorithm": "0 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 2 revoked; Ed25519 selector found: false; none found (random selectors such as SES Easy DKIM need --selectors)"
+    },
+    {
+      "check": "dkim",
+      "target": "stripe.com",
+      "item": "selector google",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "stripe.com",
+      "item": "selector s1",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "stripe.com",
+      "item": "selector s2",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "stripe.com",
+      "item": "selector mandrill",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "stripe.com",
+      "item": "selector zendesk1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "stripe.com",
+      "item": "selector zendesk2",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "stripe.com",
+      "item": "selector cm",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "stripe.com",
+      "item": "selector mg",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "stripe.com",
+      "item": "summary",
+      "algorithm": "8 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "paypal.com",
+      "item": "selector s1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "paypal.com",
+      "item": "selector s2",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "paypal.com",
+      "item": "summary",
+      "algorithm": "2 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "salesforce.com",
+      "item": "selector google",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "salesforce.com",
+      "item": "selector s1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "salesforce.com",
+      "item": "selector s2",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "salesforce.com",
+      "item": "selector mandrill",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "salesforce.com",
+      "item": "summary",
+      "algorithm": "4 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "linkedin.com",
+      "item": "selector google",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "linkedin.com",
+      "item": "selector dk",
+      "algorithm": "rsa",
+      "severity": "info",
+      "note": "revoked (empty p=)"
+    },
+    {
+      "check": "dkim",
+      "target": "linkedin.com",
+      "item": "summary",
+      "algorithm": "1 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 1 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "netflix.com",
+      "item": "selector google",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "netflix.com",
+      "item": "selector k1",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "netflix.com",
+      "item": "selector zendesk1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "netflix.com",
+      "item": "selector zendesk2",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "netflix.com",
+      "item": "selector cm",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "netflix.com",
+      "item": "summary",
+      "algorithm": "5 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "mailchimp.com",
+      "item": "selector google",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "mailchimp.com",
+      "item": "selector k1",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "mailchimp.com",
+      "item": "selector k2",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "mailchimp.com",
+      "item": "selector k3",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "mailchimp.com",
+      "item": "selector mandrill",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "mailchimp.com",
+      "item": "selector zendesk1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "mailchimp.com",
+      "item": "selector zendesk2",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "mailchimp.com",
+      "item": "summary",
+      "algorithm": "7 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "shopify.com",
+      "item": "selector mail",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "shopify.com",
+      "item": "selector google",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "shopify.com",
+      "item": "selector resend",
+      "algorithm": "rsa",
+      "bits": 1024,
+      "severity": "medium",
+      "note": "RSA-1024: below NIST's 112-bit floor, rotate to 2048"
+    },
+    {
+      "check": "dkim",
+      "target": "shopify.com",
+      "item": "selector zendesk1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "shopify.com",
+      "item": "selector zendesk2",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "shopify.com",
+      "item": "selector pm",
+      "algorithm": "",
+      "severity": "error",
+      "note": "malformed DKIM record: cannot parse RSA key"
+    },
+    {
+      "check": "dkim",
+      "target": "shopify.com",
+      "item": "summary",
+      "algorithm": "5 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    },
+    {
+      "check": "dkim",
+      "target": "slack.com",
+      "item": "selector zendesk1",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "slack.com",
+      "item": "selector zendesk2",
+      "algorithm": "rsa",
+      "bits": 2048,
+      "severity": "low",
+      "note": "RSA-2048+: fine today, on NIST IR 8547's 2030/2035 list"
+    },
+    {
+      "check": "dkim",
+      "target": "slack.com",
+      "item": "summary",
+      "algorithm": "2 keys",
+      "severity": "info",
+      "note": "checked 43 selectors; 0 revoked; Ed25519 selector found: false"
+    }
+  ],
+  "summary": {
+    "error": 1,
+    "info": 18,
+    "low": 22,
+    "medium": 28
+  }
+}

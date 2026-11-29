@@ -122,23 +122,27 @@ func inspectPrivate(data []byte) (privInfo, error) {
 
 func scanKeys(paths []string) []Result {
 	var files []string
+	var out []Result
 	for _, p := range paths {
 		st, err := os.Stat(p)
 		if err != nil {
+			out = append(out, Result{Check: "ssh-userkey", Target: p, Item: "read", Severity: "error", Note: err.Error()})
 			continue
 		}
 		if !st.IsDir() {
 			files = append(files, p)
 			continue
 		}
-		ents, _ := os.ReadDir(p)
+		ents, err := os.ReadDir(p)
+		if err != nil {
+			out = append(out, Result{Check: "ssh-userkey", Target: p, Item: "read", Severity: "error", Note: err.Error()})
+		}
 		for _, e := range ents {
 			if e.Type().IsRegular() {
 				files = append(files, filepath.Join(p, e.Name()))
 			}
 		}
 	}
-	var out []Result
 	privFP := map[string]bool{}
 	var pubs []string
 	for _, f := range files {
@@ -147,7 +151,11 @@ func scanKeys(paths []string) []Result {
 			continue
 		}
 		data, err := os.ReadFile(f)
-		if err != nil || len(data) > 1<<20 {
+		if err != nil {
+			out = append(out, Result{Check: "ssh-userkey", Target: f, Item: "read", Severity: "error", Note: err.Error()})
+			continue
+		}
+		if len(data) > 1<<20 {
 			continue
 		}
 		switch {

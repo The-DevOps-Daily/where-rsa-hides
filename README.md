@@ -22,9 +22,9 @@ Companion repo for the DevOps Daily post [Where RSA Still Hides in Your Stack](h
 
 | Command | Reports | How |
 |---|---|---|
-| `ssh` | Server banner, every host key type and size, `ssh-rsa` (SHA-1) and `ssh-dss` still offered, hybrid PQ key exchange (`mlkem768x25519-sha256`, `sntrup761x25519-sha512`) | Reads the server's first KEXINIT, then one handshake per host key type, stopped before authentication |
+| `ssh` | Server banner, the size of each RSA, ECDSA and Ed25519 host key, whether `ssh-rsa` (SHA-1) signatures, `ssh-dss` or ML-DSA keys are advertised, and hybrid PQ key exchange (`mlkem768x25519-sha256`, `sntrup761x25519-sha512`) | Reads the server's first KEXINIT, then one handshake per host key family, stopped before authentication. Advertised-only algorithms are marked "not probed" |
 | `keys` | Type and size of private keys (from the public part or the PEM header, never decrypted), `.pub` files and every `authorized_keys` line, with fingerprints | Local files |
-| `tls` | TLS version, negotiated group, and each certificate in the served chain (key type, size, signature) | Go `crypto/tls`, which offers X25519MLKEM768 first. If the server picks a classical group, a second handshake offers only PQ groups to tell "not supported" from "not preferred" |
+| `tls` | TLS version, negotiated group, and each certificate in the served chain (key type, size, signature algorithm) | Go `crypto/tls`, which offers X25519MLKEM768 first. If the server picks a classical group, a second handshake offers only PQ groups. A TLS alert there means "not supported from this client"; a reset or timeout is reported as an error, because it proves nothing |
 | `dkim` | `k=` and key size of each selector found | TXT lookups for 40+ common selectors, or `--selectors` |
 | `jwks` | `kty`, `alg`, `crv` and RSA modulus size per key. Accepts an OpenID configuration URL and follows `jwks_uri` | HTTPS GET |
 | `jwt` | JWS `alg` or JWE `alg`/`enc` | Decodes the header only |
@@ -36,9 +36,9 @@ Amazon SES Easy DKIM uses random selectors that cannot be guessed. Pass them wit
 | Level | Meaning | Examples |
 |---|---|---|
 | high | Weak today, without a quantum computer | RSA under 2048 bits, DSA, TLS before 1.2, JWT `alg: none`, DKIM RSA under 1024 |
-| medium | Fix soon | No hybrid PQ key exchange (recorded traffic is exposed to harvest-now-decrypt-later), TLS 1.2 only, `ssh-rsa` SHA-1 signatures, DKIM RSA-1024, JWE with RSA or ECDH key transport |
+| medium | Fix soon | No hybrid PQ key exchange, or PQ that the server only picks when nothing else is offered (recorded traffic is exposed to harvest-now-decrypt-later), TLS 1.2 only, advertised `ssh-rsa` SHA-1 signatures, DKIM RSA 1024 to 2047 bits, JWE with RSA or ECDH key transport |
 | low | Fine today, plan the move | RSA 2048+ keys and certificates, RS256/PS256 tokens. NIST IR 8547 deprecates them after 2030 and disallows them after 2035 |
-| info | Not RSA, but not post-quantum either | Ed25519, ECDSA, HMAC, a CA's RSA intermediate |
+| info | Not RSA, or not yours to change | Ed25519, ECDSA, HMAC, a CA's RSA 2048+ intermediate |
 | ok | Post-quantum | Hybrid ML-KEM or sntrup761 key exchange, ML-DSA keys |
 
 Ed25519 and ECDSA are marked info, not ok: Shor's algorithm breaks elliptic curves too. Moving from RSA to Ed25519 gives smaller and faster keys; it does not make anything post-quantum.
@@ -49,12 +49,15 @@ Ed25519 and ECDSA are marked info, not ok: Shor's algorithm breaks elliptic curv
 where-rsa-hides tls --ci --fail-on medium api.example.com smtp.example.com:465
 ```
 
-Exit codes: `0` nothing at or above `--fail-on` (default `medium`), `1` findings, `2` usage error, `3` a check could not run. An unreachable target is never reported as clean. `--json` writes a machine-readable report.
+Exit codes: `0` nothing at or above `--fail-on` (default `medium`), `1` findings, `2` usage error, `3` a check could not run (when there are also findings, `1` wins). An unreachable target, an unreadable file or a malformed record is never reported as clean. `--json` writes a machine-readable report; error notes leave out IP addresses.
+
+Not scored: certificate signature algorithms (shown in the note) and chain verification failures (shown in the leaf's note). A served chain often includes cross-signed roots that clients do not use.
 
 ## Results in this repo
 
 - `results/public-2026-11-29/`: 20 large websites, 6 SMTP submission services, 3 mailbox providers' MX hosts, 4 Git hosts over SSH, DKIM selectors of 15 domains and 8 OpenID providers' JWKS. `summary.md` has the counts. Scanned from one network in Europe; CDN results can differ by region.
-- `results/public-2026-11-29/crosscheck-*`: the TLS results re-checked with OpenSSL 3.5 (`-groups X25519MLKEM768`). 20 of 20 agree.
+- `results/public-2026-11-29/crosscheck-*`: the website TLS results re-checked with OpenSSL 3.5.7 (`-groups X25519MLKEM768`): the PQ / not-PQ classification agrees for 20 of 20. GitLab's DSA host key confirmed with OpenSSH 9.2's own client.
+- `results/public-2026-11-29-v0.1.1/`: the same scan, a few hours later, with 0.1.1. Same classifications, except that Bing, Microsoft 365 (587) and Outlook (25) now show as `error`: they close the connection on a PQ-only ClientHello instead of sending a TLS alert, and 0.1.1 no longer counts that as "not supported".
 - `results/gomod-go-line.txt`: the same Go TLS server built with the same Go 1.27 toolchain, once with `go 1.23` in go.mod and once with `go 1.24`. Only the second negotiates X25519MLKEM768.
 
 Re-run them:

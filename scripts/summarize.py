@@ -39,7 +39,7 @@ for r in rows:
     if r["file"] == "dkim.json" and r["item"] != "summary" and r["severity"] != "error" and "revoked" not in r["note"]:
         c[f'{r["algorithm"]} {r.get("bits", "")}'] += 1
 print(f"- keys found: {sum(c.values())} {dict(c)}")
-rev = [r for r in rows if r["file"] == "dkim.json" and "revoked" in r["note"]]
+rev = [r for r in rows if r["file"] == "dkim.json" and r["item"] != "summary" and "revoked" in r["note"]]
 print(f"- revoked selectors (empty p=): {len(rev)}")
 print(f"- domains with a key found: {len(by)}; with Ed25519: {sum(1 for v in by.values() if any('ed25519' in x for x in v))}")
 for t, v in by.items():

@@ -110,7 +110,7 @@ func scanSSH(target string, timeout time.Duration) []Result {
 		addr = net.JoinHostPort(target, "22")
 	}
 	errRow := func(err error) []Result {
-		return []Result{{Check: "ssh", Target: target, Item: "connect", Severity: "error", Note: err.Error()}}
+		return []Result{{Check: "ssh", Target: target, Item: "connect", Severity: "error", Note: errText(err)}}
 	}
 	conn, err := net.DialTimeout("tcp", addr, timeout)
 	if err != nil {
@@ -150,10 +150,10 @@ func scanSSH(target string, timeout time.Duration) []Result {
 		out = append(out, Result{Check: "ssh-kex", Target: target, Item: "key exchange", Algorithm: "none post-quantum", Severity: "medium", Note: "no hybrid PQ key exchange: recorded sessions are exposed to harvest-now-decrypt-later"})
 	}
 	if has(ki.HostKeys, "ssh-rsa") {
-		out = append(out, Result{Check: "ssh-hostkey", Target: target, Item: "signature", Algorithm: "ssh-rsa", Severity: "medium", Note: "server still signs with RSA/SHA-1 when asked"})
+		out = append(out, Result{Check: "ssh-hostkey", Target: target, Item: "signature", Algorithm: "ssh-rsa", Severity: "medium", Note: "server advertises RSA/SHA-1 host key signatures"})
 	}
 	if has(ki.HostKeys, "ssh-dss") {
-		out = append(out, Result{Check: "ssh-hostkey", Target: target, Item: "host key", Algorithm: "ssh-dss", Bits: 1024, Severity: "high", Note: "DSA host key: removed from OpenSSH 10.0"})
+		out = append(out, Result{Check: "ssh-hostkey", Target: target, Item: "host key", Algorithm: "ssh-dss", Bits: 1024, Severity: "high", Note: "server advertises a DSA host key (not probed): removed from OpenSSH 10.0"})
 	}
 
 	// One probe per key family. The server only proves which key it holds
@@ -184,7 +184,7 @@ func scanSSH(target string, timeout time.Duration) []Result {
 		}
 		key, err := fetchHostKey(addr, algo, timeout)
 		if err != nil {
-			out = append(out, Result{Check: "ssh-hostkey", Target: target, Item: "host key", Algorithm: algo, Severity: "error", Note: err.Error()})
+			out = append(out, Result{Check: "ssh-hostkey", Target: target, Item: "host key", Algorithm: algo, Severity: "error", Note: errText(err)})
 			continue
 		}
 		out = append(out, classifySSHKey("ssh-hostkey", target, "host key "+ssh.FingerprintSHA256(key), key))

@@ -23,6 +23,8 @@ var commonSelectors = []string{
 	"everlytickey2", "dk", "ed25519", "ed", "rsa", "2024", "2025", "2026",
 }
 
+var errNotDKIM = errors.New("not a DKIM key record")
+
 type dkimKey struct {
 	KeyType string
 	Bits    int
@@ -40,7 +42,7 @@ func parseDKIM(rec string) (dkimKey, error) {
 	}
 	p, ok := tags["p"]
 	if !ok {
-		return dkimKey{}, errors.New("not a DKIM key record")
+		return dkimKey{}, errNotDKIM
 	}
 	kt := strings.ToLower(tags["k"])
 	if kt == "" {
@@ -87,7 +89,7 @@ func scanDKIM(domain, selectors, dnsServer string, timeout time.Duration) []Resu
 		}}
 	}
 	var out []Result
-	found, ed := 0, false
+	found, revoked, ed := 0, 0, false
 	for _, s := range sels {
 		s = strings.TrimSpace(s)
 		if s == "" {
@@ -102,15 +104,23 @@ func scanDKIM(domain, selectors, dnsServer string, timeout time.Duration) []Resu
 			if errors.As(err, &de) && de.IsNotFound {
 				continue
 			}
-			out = append(out, Result{Check: "dkim", Target: domain, Item: "selector " + s, Severity: "error", Note: err.Error()})
+			out = append(out, Result{Check: "dkim", Target: domain, Item: "selector " + s, Severity: "error", Note: errText(err)})
 			continue
 		}
 		for _, t := range txts {
 			k, err := parseDKIM(t)
-			if err != nil {
+			if errors.Is(err, errNotDKIM) {
 				continue
 			}
-			found++
+			if err != nil {
+				out = append(out, Result{Check: "dkim", Target: domain, Item: "selector " + s, Severity: "error", Note: "malformed DKIM record: " + err.Error()})
+				continue
+			}
+			if k.Revoked {
+				revoked++
+			} else {
+				found++
+			}
 			r := Result{Check: "dkim", Target: domain, Item: "selector " + s, Algorithm: k.KeyType, Bits: k.Bits}
 			switch {
 			case k.Revoked:
@@ -131,7 +141,7 @@ func scanDKIM(domain, selectors, dnsServer string, timeout time.Duration) []Resu
 		}
 	}
 	sum := Result{Check: "dkim", Target: domain, Item: "summary", Algorithm: fmt.Sprintf("%d keys", found), Severity: "info",
-		Note: fmt.Sprintf("checked %d selectors; Ed25519 selector found: %v", len(sels), ed)}
+		Note: fmt.Sprintf("checked %d selectors; %d revoked; Ed25519 selector found: %v", len(sels), revoked, ed)}
 	if found == 0 {
 		sum.Note += "; none found (random selectors such as SES Easy DKIM need --selectors)"
 	}

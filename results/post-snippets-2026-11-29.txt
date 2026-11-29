@@ -1,11 +1,11 @@
 $ where-rsa-hides tls github.com cloudflare.com
 CHECK        TARGET          ITEM                                                         ALGORITHM       BITS  SEVERITY  NOTE
-tls-version  github.com      protocol                                                     TLS1.3                OK        
-tls-kex      github.com      key exchange                                                 X25519                MEDIUM    no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later
+tls-version  github.com      protocol                                                     TLS1.3                OK
+tls-kex      github.com      key exchange                                                 X25519                MEDIUM    no hybrid PQ key exchange from this client: recorded traffic is exposed to harvest-now-decrypt-later
 tls-cert     github.com      leaf github.com                                              ECDSA P-256     256   INFO      not post-quantum either; signed with ECDSA-SHA256
 tls-cert     github.com      intermediate Sectigo Public Server Authentication CA DV E36  ECDSA P-256     256   INFO      not post-quantum either; signed with ECDSA-SHA384
 tls-cert     github.com      intermediate Sectigo Public Server Authentication Root E46   ECDSA P-384     384   INFO      not post-quantum either; signed with ECDSA-SHA384
-tls-version  cloudflare.com  protocol                                                     TLS1.3                OK        
+tls-version  cloudflare.com  protocol                                                     TLS1.3                OK
 tls-kex      cloudflare.com  key exchange                                                 X25519MLKEM768        OK        hybrid post-quantum key exchange negotiated
 tls-cert     cloudflare.com  leaf cloudflare.com                                          ECDSA P-256     256   INFO      not post-quantum either; signed with ECDSA-SHA256
 tls-cert     cloudflare.com  intermediate WE1                                             ECDSA P-256     256   INFO      not post-quantum either; signed with ECDSA-SHA384
@@ -15,10 +15,10 @@ tls-cert     cloudflare.com  intermediate GTS Root R4                           
 
 $ where-rsa-hides ssh gitlab.com
 CHECK        TARGET      ITEM                                                         ALGORITHM              BITS  SEVERITY  NOTE
-ssh-version  gitlab.com  banner                                                       GitLab-SSHD                  INFO      
+ssh-version  gitlab.com  banner                                                       GitLab-SSHD                  INFO
 ssh-kex      gitlab.com  key exchange                                                 mlkem768x25519-sha256        OK        hybrid post-quantum key exchange offered
-ssh-hostkey  gitlab.com  signature                                                    ssh-rsa                      MEDIUM    server still signs with RSA/SHA-1 when asked
-ssh-hostkey  gitlab.com  host key                                                     ssh-dss                1024  HIGH      DSA host key: removed from OpenSSH 10.0
+ssh-hostkey  gitlab.com  signature                                                    ssh-rsa                      MEDIUM    server advertises RSA/SHA-1 host key signatures
+ssh-hostkey  gitlab.com  host key                                                     ssh-dss                1024  HIGH      server advertises a DSA host key (not probed): removed from OpenSSH 10.0
 ssh-hostkey  gitlab.com  host key SHA256:eUXGGm1YGsMAS7vkcx6JOJdOGHPem5gQp4taiCfCLB8  ssh-ed25519            256   INFO      Ed25519: smaller and faster than RSA, but not post-quantum either
 ssh-hostkey  gitlab.com  host key SHA256:HbW3g8zUjNSksFbqTiUWPWg2Bq1x8xdGUrliXFzSnUw  ecdsa-sha2-nistp256    256   INFO      elliptic curve: not post-quantum either
 ssh-hostkey  gitlab.com  host key SHA256:ROQFvPThGrW4RuWLoL9tq9I9zJ42fK4XywyRtbOz/EQ  ssh-rsa                2048  LOW       RSA host key: fine today, on NIST IR 8547's deprecate-2030 / disallow-2035 list
@@ -29,7 +29,7 @@ $ where-rsa-hides dkim apple.com
 CHECK  TARGET     ITEM                ALGORITHM  BITS  SEVERITY  NOTE
 dkim   apple.com  selector selector1  rsa        1024  MEDIUM    RSA-1024: below NIST's 112-bit floor, rotate to 2048
 dkim   apple.com  selector selector2  rsa        1024  MEDIUM    RSA-1024: below NIST's 112-bit floor, rotate to 2048
-dkim   apple.com  summary             2 keys           INFO      checked 43 selectors; Ed25519 selector found: false
+dkim   apple.com  summary             2 keys           INFO      checked 43 selectors; 0 revoked; Ed25519 selector found: false
 
 3 rows: medium=2 info=1
 

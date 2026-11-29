@@ -6,6 +6,7 @@ import (
 	"crypto/rsa"
 	"crypto/tls"
 	"crypto/x509"
+	"errors"
 	"fmt"
 	"net"
 	"net/smtp"
@@ -92,7 +93,7 @@ func scanTLS(target, starttls string, timeout time.Duration) []Result {
 	addr := net.JoinHostPort(host, port)
 	st, err := handshake(addr, host, starttls, nil, timeout)
 	if err != nil {
-		return []Result{{Check: "tls", Target: target, Item: "handshake", Severity: "error", Note: err.Error()}}
+		return []Result{{Check: "tls", Target: target, Item: "handshake", Severity: "error", Note: errText(err)}}
 	}
 	var out []Result
 
@@ -111,10 +112,18 @@ func scanTLS(target, starttls string, timeout time.Duration) []Result {
 	} else if st.Version == tls.VersionTLS13 {
 		// The server picked a classical group although we offered PQ first.
 		// Ask again with only PQ groups to tell "unsupported" from "not preferred".
-		if pst, err := handshake(addr, host, starttls, pqGroups, timeout); err == nil && isPQGroup(pst.CurveID) {
-			kex.Severity, kex.Note = "low", "hybrid PQ supported ("+pst.CurveID.String()+") but the server prefers a classical group"
-		} else {
-			kex.Severity, kex.Note = "medium", "no hybrid PQ key exchange: recorded traffic is exposed to harvest-now-decrypt-later"
+		pst, err := handshake(addr, host, starttls, pqGroups, timeout)
+		// A TLS alert from the server ("remote error") means it refused every
+		// PQ group we offered. Anything else (timeout, reset) proves nothing.
+		var opErr *net.OpError
+		refused := errors.As(err, &opErr) && opErr.Op == "remote error"
+		switch {
+		case err == nil && isPQGroup(pst.CurveID):
+			kex.Severity, kex.Note = "medium", "hybrid PQ ("+pst.CurveID.String()+") works when offered alone, but the server chose a classical group when both were offered"
+		case err == nil || refused:
+			kex.Severity, kex.Note = "medium", "no hybrid PQ key exchange from this client: recorded traffic is exposed to harvest-now-decrypt-later"
+		default:
+			kex.Severity, kex.Note = "error", "classical group negotiated; the PQ-only retry failed without a TLS alert, so support is undetermined: "+errText(err)
 		}
 	} else {
 		kex.Severity, kex.Note = "medium", "classical key exchange only"
