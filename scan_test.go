@@ -299,3 +299,21 @@ func TestExitCode(t *testing.T) {
 		t.Fatal("errors must not pass silently")
 	}
 }
+
+func TestTableEscapesTerminalControls(t *testing.T) {
+	evil := "evil\x1b]0;pwned\x07\x1b[2J\u009b31m\u202egnp.exe\tcol\nrow\xff" + strings.Repeat("A", 500)
+	var b strings.Builder
+	writeTable(&b, newReport([]Result{{Check: "tls-cert", Target: evil, Item: evil, Algorithm: evil, Severity: "info", Note: evil}}))
+	out := b.String()
+	for _, bad := range []string{"\x1b", "\x07", "\u009b", "\u202e", "\xff", "\tcol", "\nrow"} {
+		if strings.Contains(out, bad) {
+			t.Fatalf("raw %q reached the table output", bad)
+		}
+	}
+	if !strings.Contains(out, `evil\x1b]0;pwned\x07`) || !strings.Contains(out, "\\u202e") {
+		t.Fatalf("escapes not visible: %q", out)
+	}
+	if strings.Contains(out, strings.Repeat("A", 300)) {
+		t.Fatal("field not capped")
+	}
+}

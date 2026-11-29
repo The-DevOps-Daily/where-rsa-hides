@@ -7,7 +7,39 @@ import (
 	"sort"
 	"strings"
 	"text/tabwriter"
+	"unicode"
+	"unicode/utf8"
 )
+
+const maxField = 200
+
+// clean makes a remote-controlled string safe for a terminal: control
+// characters (C0, DEL, C1), invalid UTF-8 and other non-printable runes such
+// as bidi overrides become visible escapes, and long values are cut.
+func clean(s string) string {
+	var b strings.Builder
+	n := 0
+	for i := 0; i < len(s); {
+		if n >= maxField {
+			b.WriteString("...")
+			break
+		}
+		r, size := utf8.DecodeRuneInString(s[i:])
+		switch {
+		case r == utf8.RuneError && size == 1:
+			fmt.Fprintf(&b, "\\x%02x", s[i])
+		case r < 0x20 || r == 0x7f || (r >= 0x80 && r <= 0x9f):
+			fmt.Fprintf(&b, "\\x%02x", r)
+		case r != ' ' && !unicode.IsPrint(r):
+			fmt.Fprintf(&b, "\\u%04x", r)
+		default:
+			b.WriteRune(r)
+		}
+		i += size
+		n++
+	}
+	return b.String()
+}
 
 // Severity order: ok < info < low < medium < high. "error" means the check
 // could not run, which is never the same as a clean result.
@@ -52,7 +84,7 @@ func writeTable(w io.Writer, rep Report) {
 		if r.Bits > 0 {
 			bits = fmt.Sprint(r.Bits)
 		}
-		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\t%s\n", r.Check, r.Target, r.Item, r.Algorithm, bits, strings.ToUpper(r.Severity), r.Note)
+		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\t%s\n", clean(r.Check), clean(r.Target), clean(r.Item), clean(r.Algorithm), bits, strings.ToUpper(r.Severity), clean(r.Note))
 	}
 	tw.Flush()
 	keys := make([]string, 0, len(rep.Summary))
