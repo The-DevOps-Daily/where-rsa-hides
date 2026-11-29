@@ -190,6 +190,13 @@ func scanSSH(target string, timeout time.Duration) []Result {
 		out = append(out, classifySSHKey("ssh-hostkey", target, "host key "+ssh.FingerprintSHA256(key), key))
 	}
 	for _, h := range ki.HostKeys {
+		// OpenSSH's composite ML-DSA-44 + Ed25519 (ssh-mldsa44-ed25519) is not
+		// in x/crypto, so it is reported from the algorithm list, not probed.
+		if strings.Contains(h, "mldsa") && !strings.HasPrefix(h, "ssh-mldsa-") {
+			out = append(out, Result{Check: "ssh-hostkey", Target: target, Item: "host key", Algorithm: h, Severity: "ok", Note: "post-quantum composite signature offered (not probed)"})
+		}
+	}
+	for _, h := range ki.HostKeys {
 		if strings.Contains(h, "-cert-v01@openssh.com") {
 			out = append(out, Result{Check: "ssh-hostkey", Target: target, Item: "host certificate", Algorithm: h, Severity: "info", Note: "host certificates offered"})
 			break
